@@ -4,11 +4,15 @@ $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['docsub1'])){
 	$dname=$_POST['username3'];
 	$dpass=$_POST['password3'];
-	$query="select * from doctb where username='$dname' and password='$dpass';";
-	$result=mysqli_query($con,$query);
-	if(mysqli_num_rows($result)==1)
+	// MR-09: verify the (hashed) password instead of comparing plain text in SQL
+	require_once('include/passwords.php');
+	$stmt=$con->prepare("select * from doctb where username=?");
+	$stmt->bind_param('s',$dname);
+	$stmt->execute();
+	$row=$stmt->get_result()->fetch_assoc();
+	if($row && hms_verify_password($con,$dpass,$row['password'],'doctb','username',$row['username']))
 	{
-    while($row=mysqli_fetch_array($result,MYSQLI_ASSOC)){
+    {
     
 		      $_SESSION['dname']=$row['username'];
       

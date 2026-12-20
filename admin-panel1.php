@@ -12,8 +12,12 @@ if(isset($_POST['docsub']))
   $demail=$_POST['demail'];
   $spec=$_POST['special'];
   $docFees=$_POST['docFees'];
-  $query="insert into doctb(username,password,email,spec,docFees)values('$doctor','$dpassword','$demail','$spec','$docFees')";
-  $result=mysqli_query($con,$query);
+  // MR-09: hashed password, prepared statement
+  require_once('include/passwords.php');
+  $dhash=hms_hash_password($dpassword);
+  $stmt=$con->prepare("insert into doctb(username,password,email,spec,docFees) values (?,?,?,?,?)");
+  $stmt->bind_param('ssssi',$doctor,$dhash,$demail,$spec,$docFees);
+  $result=$stmt->execute();
   if($result)
     {
       echo "<script>alert('Doctor added successfully!');</script>";
@@ -268,7 +272,6 @@ if(isset($_POST['docsub1']))
                     <th scope="col">Doctor Name</th>
                     <th scope="col">Specialization</th>
                     <th scope="col">Email</th>
-                    <th scope="col">Password</th>
                     <th scope="col">Fees</th>
                   </tr>
                 </thead>
@@ -289,7 +292,6 @@ if(isset($_POST['docsub1']))
                         <td>$username</td>
                         <td>$spec</td>
                         <td>$email</td>
-                        <td>$password</td>
                         <td>$docFees</td>
                       </tr>";
                     }
@@ -320,7 +322,6 @@ if(isset($_POST['docsub1']))
                     <th scope="col">Gender</th>
                     <th scope="col">Email</th>
                     <th scope="col">Contact</th>
-                    <th scope="col">Password</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -345,7 +346,6 @@ if(isset($_POST['docsub1']))
                         <td>$gender</td>
                         <td>$email</td>
                         <td>$contact</td>
-                        <td>$password</td>
                       </tr>";
                     }
 

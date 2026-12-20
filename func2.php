@@ -17,8 +17,13 @@ if(isset($_POST['patsub1'])){
     exit;
   }
   if($password==$cpassword){
-  	$query="insert into patreg(fname,lname,gender,email,contact,password,cpassword) values ('$fname','$lname','$gender','$email','$contact','$password','$cpassword');";
-    $result=mysqli_query($con,$query);
+    // MR-09: store a bcrypt hash; the confirmation copy (cpassword) is no longer kept
+    require_once('include/passwords.php');
+    $hash=hms_hash_password($password);
+    $empty='';
+    $stmt=$con->prepare("insert into patreg(fname,lname,gender,email,contact,password,cpassword) values (?,?,?,?,?,?,?)");
+    $stmt->bind_param('sssssss',$fname,$lname,$gender,$email,$contact,$hash,$empty);
+    $result=$stmt->execute();
     if($result){
         // MR-01: keep the new patient's id in the session (was read from an undefined $row)
         $_SESSION['pid'] = mysqli_insert_id($con);

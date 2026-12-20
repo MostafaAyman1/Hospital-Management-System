@@ -4,11 +4,15 @@ $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['patsub'])){
 	$email=$_POST['email'];
 	$password=$_POST['password2'];
-	$query="select * from patreg where email='$email' and password='$password';";
-	$result=mysqli_query($con,$query);
-	if(mysqli_num_rows($result)==1)
+	// MR-09: look the patient up by email only, then verify the (hashed) password
+	require_once('include/passwords.php');
+	$stmt=$con->prepare("select * from patreg where email=?");
+	$stmt->bind_param('s',$email);
+	$stmt->execute();
+	$row=$stmt->get_result()->fetch_assoc();
+	if($row && hms_verify_password($con,$password,$row['password'],'patreg','email',$row['email']))
 	{
-		while($row=mysqli_fetch_array($result,MYSQLI_ASSOC)){
+		{
       $_SESSION['pid'] = $row['pid'];
       $_SESSION['username'] = $row['fname']." ".$row['lname'];
       $_SESSION['fname'] = $row['fname'];

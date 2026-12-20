@@ -27,7 +27,6 @@ if(isset($_POST['doctor_search_submit']))
   <thead>
     <tr>
       <th scope='col'>Username</th>
-      <th scope='col'>Password</th>
       <th scope='col'>Email</th>
       <th scope='col'>Consultancy Fees</th>
     </tr>
@@ -41,7 +40,6 @@ if(isset($_POST['doctor_search_submit']))
         $docFees = $row['docFees'];
         echo "<tr>
           <td>$username</td>
-          <td>$password</td>
           <td>$email</td>
           <td>$docFees</td>
         </tr>";

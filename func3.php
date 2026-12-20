@@ -4,9 +4,13 @@ $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['adsub'])){
 	$username=$_POST['username1'];
 	$password=$_POST['password2'];
-	$query="select * from admintb where username='$username' and password='$password';";
-	$result=mysqli_query($con,$query);
-	if(mysqli_num_rows($result)==1)
+	// MR-09: verify the (hashed) password
+	require_once('include/passwords.php');
+	$stmt=$con->prepare("select * from admintb where username=?");
+	$stmt->bind_param('s',$username);
+	$stmt->execute();
+	$row=$stmt->get_result()->fetch_assoc();
+	if($row && hms_verify_password($con,$password,$row['password'],'admintb','username',$row['username']))
 	{
 		$_SESSION['username']=$username;
 		$_SESSION['admin']=$username; // MR-04: explicit admin role flag
