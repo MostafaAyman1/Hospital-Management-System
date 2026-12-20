@@ -31,7 +31,15 @@ if(isset($_POST['prescribe']) && isset($_POST['pid']) && isset($_POST['ID']) && 
   $ID = $_POST['ID'];
   $prescription = $_POST['prescription'];
   
-  $query=mysqli_query($con,"insert into prestb(doctor,pid,ID,fname,lname,appdate,apptime,disease,allergy,prescription) values ('$doctor','$pid','$ID','$fname','$lname','$appdate','$apptime','$disease','$allergy','$prescription')");
+  // MR-08: prepared statement; and the appointment must belong to this doctor
+  $own=$con->prepare("select ID from appointmenttb where ID=? and doctor=?");
+  $own->bind_param('is',$ID,$doctor); $own->execute();
+  $query=false;
+  if($own->get_result()->num_rows===1){
+    $stmt=$con->prepare("insert into prestb(doctor,pid,ID,fname,lname,appdate,apptime,disease,allergy,prescription) values (?,?,?,?,?,?,?,?,?,?)");
+    $stmt->bind_param('siisssssss',$doctor,$pid,$ID,$fname,$lname,$appdate,$apptime,$disease,$allergy,$prescription);
+    $query=$stmt->execute();
+  }
     if($query)
     {
       echo "<script>alert('Prescribed successfully!');</script>";

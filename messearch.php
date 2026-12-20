@@ -12,8 +12,8 @@ include("newfunc.php");
 if(isset($_POST['mes_search_submit']))
 {
 	$contact=$_POST['mes_contact'];
-	$query = "select * from contact where contact= '$contact'";
-  $result = mysqli_query($con,$query);
+	$stmt = $con->prepare("select * from contact where contact=?"); // MR-08
+  $stmt->bind_param('s',$contact); $stmt->execute(); $result = $stmt->get_result();
   $row=mysqli_fetch_array($result);
   if($row['name']=="" & $row['email']=="" & $row['contact']=="" & $row['message']==""){
     echo "<script> alert('No entries found! Please enter valid details'); 

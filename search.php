@@ -6,8 +6,8 @@ $con=db();
 if(isset($_POST['search_submit'])){
   $contact=$_POST['contact'];
   $docname = $_SESSION['dname'];
- $query="select * from appointmenttb where contact='$contact' and doctor='$docname';";
- $result=mysqli_query($con,$query);
+ $stmt=$con->prepare("select * from appointmenttb where contact=? and doctor=?"); // MR-08
+ $stmt->bind_param('ss',$contact,$docname); $stmt->execute(); $result=$stmt->get_result();
  echo '<!DOCTYPE html>
 <html lang="en">
   <head>

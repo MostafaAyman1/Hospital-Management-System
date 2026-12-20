@@ -29,9 +29,9 @@ if(isset($_POST['docsub']))
 if(isset($_POST['docsub1']))
 {
   $demail=$_POST['demail'];
-  $query="delete from doctb where email='$demail';";
-  $result=mysqli_query($con,$query);
-  if($result)
+  $stmt=$con->prepare("delete from doctb where email=?"); // MR-08
+  $stmt->bind_param('s',$demail); $stmt->execute();
+  if($stmt->affected_rows > 0)
     {
       echo "<script>alert('Doctor removed successfully!');</script>";
   }

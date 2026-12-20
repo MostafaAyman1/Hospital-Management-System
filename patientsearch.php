@@ -12,8 +12,8 @@ include("newfunc.php");
 if(isset($_POST['patient_search_submit']))
 {
 	$contact=$_POST['patient_contact'];
-	$query = "select * from patreg where contact= '$contact'";
-  $result = mysqli_query($con,$query);
+	$stmt = $con->prepare("select * from patreg where contact=?"); // MR-08
+  $stmt->bind_param('s',$contact); $stmt->execute(); $result = $stmt->get_result();
   $row=mysqli_fetch_array($result);
   if(!$row){ // MR-11: PHP 8 - no row means no match
     echo "<script> alert('No entries found! Please enter valid details'); 
