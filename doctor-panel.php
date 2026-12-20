@@ -5,8 +5,8 @@ $con=mysqli_connect("localhost","root","","myhmsdb");
 $doctor = require_doctor(); // MR-04
 if(isset($_GET['cancel']))
   {
-    $query=mysqli_query($con,"update appointmenttb set doctorStatus='0' where ID = '".$_GET['ID']."'");
-    if($query)
+    $query=mysqli_query($con,"update appointmenttb set doctorStatus='0' where ID = '".intval($_GET['ID'])."' and doctor = '".mysqli_real_escape_string($con, $doctor)."'");
+    if($query && mysqli_affected_rows($con) == 1)
     {
       echo "<script>alert('Your appointment successfully cancelled');</script>";
     }
