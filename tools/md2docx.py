@@ -117,9 +117,10 @@ while i < len(lines):
         img = (base / m.group(2)).resolve()
         if img.exists():
             doc.add_picture(str(img), width=Cm(16.5))
-            cap = doc.add_paragraph(m.group(1))
-            cap.runs[0].italic = True
-            cap.runs[0].font.size = Pt(8.5)
+            if m.group(1):
+                cap = doc.add_paragraph(m.group(1))
+                cap.runs[0].italic = True
+                cap.runs[0].font.size = Pt(8.5)
         else:
             doc.add_paragraph(f"[missing image: {m.group(2)}]")
     elif m := re.match(r"^(\s*)[-*]\s+(.*)", s):
