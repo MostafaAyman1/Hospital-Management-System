@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<?php 
+<?php
 include('func1.php');
+require_once('include/session.php');
 $con=mysqli_connect("localhost","root","","myhmsdb");
-$doctor = $_SESSION['dname'];
+$doctor = require_doctor(); // MR-04
 if(isset($_GET['cancel']))
   {
     $query=mysqli_query($con,"update appointmenttb set doctorStatus='0' where ID = '".$_GET['ID']."'");
@@ -33,6 +33,7 @@ if(isset($_GET['cancel']))
 
 
 ?>
+<!DOCTYPE html>
 <html lang="en">
   <head>
 

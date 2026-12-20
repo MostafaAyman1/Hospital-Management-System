@@ -1,8 +1,9 @@
-<!DOCTYPE html>
-<?php 
-include('func.php');  
+<?php
+include('func.php');
 include('newfunc.php');
+require_once('include/session.php');
 $con=mysqli_connect("localhost","root","","myhmsdb");
+require_patient(); // MR-04: no dashboard without a logged-in patient
 
 
   $pid = $_SESSION['pid'];
@@ -151,6 +152,7 @@ function get_specs(){
 }
 
 ?>
+<!DOCTYPE html>
 <html lang="en">
   <head>
 

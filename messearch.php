@@ -1,5 +1,5 @@
+<?php require_once('include/session.php'); require_admin(); // MR-04 ?>
 <!DOCTYPE html>
- <?php #include("func.php");?>
 <html>
 <head>
 	<title>User Messages</title>

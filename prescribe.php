@@ -1,6 +1,7 @@
-<!DOCTYPE html>
 <?php
 include('func1.php');
+require_once('include/session.php');
+require_doctor(); // MR-04
 $pid='';
 $ID='';
 $appdate='';
@@ -46,6 +47,7 @@ if(isset($_POST['prescribe']) && isset($_POST['pid']) && isset($_POST['ID']) && 
 
 ?>
 
+<!DOCTYPE html>
 <html lang="en">
   <head>
 

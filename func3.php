@@ -9,6 +9,7 @@ if(isset($_POST['adsub'])){
 	if(mysqli_num_rows($result)==1)
 	{
 		$_SESSION['username']=$username;
+		$_SESSION['admin']=$username; // MR-04: explicit admin role flag
 		header("Location:admin-panel1.php");
 	}
 	else

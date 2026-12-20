@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once('include/session.php');
+require_doctor(); // MR-04
 $con=mysqli_connect("localhost","root","","myhmsdb");
 if(isset($_POST['search_submit'])){
   $contact=$_POST['contact'];

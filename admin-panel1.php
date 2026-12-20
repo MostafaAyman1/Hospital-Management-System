@@ -1,5 +1,6 @@
-<!DOCTYPE html>
-<?php 
+<?php
+require_once('include/session.php');
+require_admin(); // MR-04: the admin panel was reachable without logging in
 $con=mysqli_connect("localhost","root","","myhmsdb");
 
 include('newfunc.php');
@@ -36,6 +37,7 @@ if(isset($_POST['docsub1']))
 
 
 ?>
+<!DOCTYPE html>
 <html lang="en">
   <head>
 
