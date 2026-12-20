@@ -4,13 +4,12 @@ include('func1.php');
 require_once('include/session.php');
 $con=db();
 $doctor = require_doctor(); // MR-04
+// M5: doctor cancellations go through the shared service, which promotes the waiting list
+require_once('include/appointments.php');
 if(isset($_GET['cancel']))
   {
-    $query=mysqli_query($con,"update appointmenttb set doctorStatus='0' where ID = '".intval($_GET['ID'])."' and doctor = '".mysqli_real_escape_string($con, $doctor)."'");
-    if($query && mysqli_affected_rows($con) == 1)
-    {
-      echo "<script>alert('Your appointment successfully cancelled');</script>";
-    }
+    $r = cancel_appointment((int)($_GET['ID'] ?? 0), 'doctor', $doctor);
+    echo "<script>alert('".addslashes($r['msg'])."');</script>";
   }
 
   // if(isset($_GET['prescribe'])){

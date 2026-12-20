@@ -17,65 +17,50 @@ require_patient(); // MR-04: no dashboard without a logged-in patient
 
 
 
+// Show a message with the browser alert (escaped for a JS string).
+function hms_alert($m){ echo "<script>alert('".str_replace(["\\","'","\r","\n"],["\\\\","\\'"," "," "],$m)."');</script>"; }
+
+// M5: booking, cancellation and the waiting list use the shared appointment service
+require_once('include/appointments.php');
+expire_waitlist();
+$notice = '';
+
 if(isset($_POST['app-submit']))
 {
-  $pid = $_SESSION['pid'];
-  $username = $_SESSION['username'];
-  $email = $_SESSION['email'];
-  $fname = $_SESSION['fname'];
-  $lname = $_SESSION['lname'];
-  $gender = $_SESSION['gender'];
-  $contact = $_SESSION['contact'];
-  $doctor=$_POST['doctor'];
-  $email=$_SESSION['email'];
-  # $fees=$_POST['fees'];
-  $docFees=$_POST['docFees'];
-
-  $appdate=$_POST['appdate'];
-  $apptime=$_POST['apptime'];
-  $cur_date = date("Y-m-d");
-  date_default_timezone_set('Asia/Kolkata');
-  $cur_time = date("H:i:s");
-  $apptime1 = strtotime($apptime);
-  $appdate1 = strtotime($appdate);
-	
-  if(date("Y-m-d",$appdate1)>=$cur_date){
-    if((date("Y-m-d",$appdate1)==$cur_date and date("H:i:s",$apptime1)>$cur_time) or date("Y-m-d",$appdate1)>$cur_date) {
-      $check_query = mysqli_query($con,"select apptime from appointmenttb where doctor='$doctor' and appdate='$appdate' and apptime='$apptime' and userStatus='1' and doctorStatus='1'");
-
-        if(mysqli_num_rows($check_query)==0){
-          $query=mysqli_query($con,"insert into appointmenttb(pid,fname,lname,gender,email,contact,doctor,docFees,appdate,apptime,userStatus,doctorStatus) values($pid,'$fname','$lname','$gender','$email','$contact','$doctor','$docFees','$appdate','$apptime','1','1')");
-
-          if($query)
-          {
-            echo "<script>alert('Your appointment successfully booked');</script>";
-          }
-          else{
-            echo "<script>alert('Unable to process your request. Please try again!');</script>";
-          }
-      }
-      else{
-        echo "<script>alert('We are sorry to inform that the doctor is not available in this time or date. Please choose different time or date!');</script>";
-      }
-    }
-    else{
-      echo "<script>alert('Select a time or date in the future!');</script>";
-    }
+  // the fee is taken from the doctor's record, not from the (editable) form field
+  $r = book_appointment((int)$pid, $_POST['doctor'] ?? '', $_POST['appdate'] ?? '', $_POST['apptime'] ?? '');
+  hms_alert($r['msg']);
+  if(!empty($r['full'])){
+    $notice = '<div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between" role="alert">'
+      .'<span><b>'.e($_POST['doctor']).'</b> is fully booked on '.e($_POST['appdate']).' at '.e(substr($_POST['apptime'],0,5)).'.'
+      .' Join the waiting list and the slot is booked for you automatically if it is cancelled.</span>'
+      .'<form method="post" action="admin-panel.php" class="m-0">'
+      .'<input type="hidden" name="doctor" value="'.e($_POST['doctor']).'">'
+      .'<input type="hidden" name="appdate" value="'.e($_POST['appdate']).'">'
+      .'<input type="hidden" name="apptime" value="'.e($_POST['apptime']).'">'
+      .'<button type="submit" name="join-waitlist" value="1" class="btn btn-warning btn-sm mt-2 mt-md-0">Join waiting list</button>'
+      .'</form></div>';
   }
-  else{
-      echo "<script>alert('Select a time or date in the future!');</script>";
-  }
-  
+}
+
+if(isset($_POST['join-waitlist']))
+{
+  $r = join_waitlist((int)$pid, $_POST['doctor'] ?? '', $_POST['appdate'] ?? '', $_POST['apptime'] ?? '');
+  hms_alert($r['msg']);
 }
 
 if(isset($_GET['cancel']))
-  {
-    $query=mysqli_query($con,"update appointmenttb set userStatus='0' where ID = '".intval($_GET['ID'])."' and pid = '".intval($pid)."'");
-    if($query && mysqli_affected_rows($con) == 1)
-    {
-      echo "<script>alert('Your appointment successfully cancelled');</script>";
-    }
-  }
+{
+  $r = cancel_appointment((int)($_GET['ID'] ?? 0), 'patient', (int)$pid);
+  hms_alert($r['msg']);
+}
+
+if(isset($_GET['leave_wait']))
+{
+  $r = leave_waitlist((int)$_GET['leave_wait'], (int)$pid);
+  hms_alert($r['msg']);
+}
+
 
 
 
@@ -227,6 +212,7 @@ function get_specs(){
    <div class="container-fluid" style="margin-top:50px;">
     <h3 class="text-center" style = "padding-bottom: 20px; font-family: 'IBM Plex Sans', sans-serif;"> Welcome &nbsp<?php echo $username ?> 
    </h3>
+    <?php echo $notice; ?>
     <div class="row">
   <div class="col-12 col-md-3" style="margin-top: 3%;">
     <div class="list-group" id="list-tab" role="tablist">
@@ -234,6 +220,7 @@ function get_specs(){
       <a class="list-group-item list-group-item-action" id="list-home-list" data-toggle="list" href="#list-home" role="tab" aria-controls="home">Book Appointment</a>
       <a class="list-group-item list-group-item-action" href="#app-hist" id="list-pat-list" role="tab" data-toggle="list" aria-controls="home">Appointment History</a>
       <a class="list-group-item list-group-item-action" href="#list-pres" id="list-pres-list" role="tab" data-toggle="list" aria-controls="home">Prescriptions</a>
+      <a class="list-group-item list-group-item-action" href="#list-wait" id="list-wait-list" role="tab" data-toggle="list" aria-controls="home">My Waiting List</a>
       
     </div><br>
   </div>
@@ -466,11 +453,10 @@ function get_specs(){
                             var n = 0;
                             [...sel.options].forEach(function (o) {
                               if (o.value && data.booked.indexOf(o.value) !== -1) {
-                                o.disabled = true; o.textContent += ' (booked)'; n++;
-                                if (sel.value === o.value) sel.selectedIndex = 0;
+                                o.textContent += ' (booked)'; n++;
                               }
                             });
-                            hint.textContent = n ? n + ' of 5 times are already booked for this doctor on this day.'
+                            hint.textContent = n ? n + ' of 5 times are already booked for this doctor on this day - choosing one lets you join its waiting list.'
                                                  : 'All times are free for this doctor on this day.';
                           });
                       }
@@ -628,6 +614,32 @@ function get_specs(){
 
 
 
+
+      <div class="tab-pane fade" id="list-wait" role="tabpanel" aria-labelledby="list-wait-list">
+        <h5 class="mb-3">My Waiting List</h5>
+        <div class="table-responsive">
+        <table class="table table-hover">
+          <thead><tr><th scope="col">Doctor</th><th scope="col">Date</th><th scope="col">Time</th>
+                     <th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+          <?php $wl = patient_waitlist((int)$pid);
+                if(!$wl){ echo '<tr><td colspan="5" class="text-muted">You are not on any waiting list. When a slot is fully booked, the booking form offers to add you.</td></tr>'; }
+                foreach($wl as $w){ ?>
+            <tr>
+              <td><?php echo e($w['doctor']); ?></td>
+              <td><?php echo e($w['appdate']); ?></td>
+              <td><?php echo e(substr($w['apptime'],0,5)); ?></td>
+              <td><?php echo e($w['label']); ?></td>
+              <td><?php if($w['status']==='waiting'){ ?>
+                <a href="admin-panel.php?leave_wait=<?php echo (int)$w['wid']; ?>" class="btn btn-outline-danger btn-sm"
+                   onclick="return confirm('Leave this waiting list?')">Leave</a>
+              <?php } else { echo '-'; } ?></td>
+            </tr>
+          <?php } ?>
+          </tbody>
+        </table>
+        </div>
+      </div>
 
       <div class="tab-pane fade" id="list-messages" role="tabpanel" aria-labelledby="list-messages-list">...</div>
       <div class="tab-pane fade" id="list-settings" role="tabpanel" aria-labelledby="list-settings-list">

@@ -146,6 +146,7 @@ if(isset($_POST['docsub1']))
       <a class="list-group-item list-group-item-action" href="#list-settings" id="list-adoc-list"  role="tab" data-toggle="list" aria-controls="home">Add Doctor</a>
       <a class="list-group-item list-group-item-action" href="#list-settings1" id="list-ddoc-list"  role="tab" data-toggle="list" aria-controls="home">Delete Doctor</a>
       <a class="list-group-item list-group-item-action" href="#list-mes" id="list-mes-list"  role="tab" data-toggle="list" aria-controls="home">Queries</a>
+      <a class="list-group-item list-group-item-action" href="#list-wait" id="list-wait-list"  role="tab" data-toggle="list" aria-controls="home">Waiting List</a>
       
     </div><br>
   </div>
@@ -541,6 +542,29 @@ if(isset($_POST['docsub1']))
 
 
        <div class="tab-pane fade" id="list-attend" role="tabpanel" aria-labelledby="list-attend-list">...</div>
+
+       <div class="tab-pane fade" id="list-wait" role="tabpanel" aria-labelledby="list-wait-list">
+        <?php require_once('include/appointments.php'); expire_waitlist(); ?>
+        <div class="table-responsive">
+        <table class="table table-hover">
+          <thead><tr><th scope="col">#</th><th scope="col">Patient</th><th scope="col">Contact</th>
+            <th scope="col">Doctor</th><th scope="col">Date</th><th scope="col">Time</th>
+            <th scope="col">Status</th><th scope="col">Joined</th></tr></thead>
+          <tbody>
+          <?php foreach(all_waitlist() as $w){ ?>
+            <tr><td><?php echo (int)$w['wid']; ?></td>
+                <td><?php echo e($w['fname'].' '.$w['lname']); ?></td>
+                <td><?php echo e($w['contact']); ?></td>
+                <td><?php echo e($w['doctor']); ?></td>
+                <td><?php echo e($w['appdate']); ?></td>
+                <td><?php echo e(substr($w['apptime'],0,5)); ?></td>
+                <td><?php echo e(ucfirst($w['status'])); ?></td>
+                <td><?php echo e(substr($w['created_at'],0,16)); ?></td></tr>
+          <?php } ?>
+          </tbody>
+        </table>
+        </div>
+      </div>
 
        <div class="tab-pane fade" id="list-mes" role="tabpanel" aria-labelledby="list-mes-list">
 
