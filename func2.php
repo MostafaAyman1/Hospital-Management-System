@@ -13,6 +13,8 @@ if(isset($_POST['patsub1'])){
   	$query="insert into patreg(fname,lname,gender,email,contact,password,cpassword) values ('$fname','$lname','$gender','$email','$contact','$password','$cpassword');";
     $result=mysqli_query($con,$query);
     if($result){
+        // MR-01: keep the new patient's id in the session (was read from an undefined $row)
+        $_SESSION['pid'] = mysqli_insert_id($con);
         $_SESSION['username'] = $_POST['fname']." ".$_POST['lname'];
         $_SESSION['fname'] = $_POST['fname'];
         $_SESSION['lname'] = $_POST['lname'];
@@ -20,12 +22,7 @@ if(isset($_POST['patsub1'])){
         $_SESSION['contact'] = $_POST['contact'];
         $_SESSION['email'] = $_POST['email'];
         header("Location:admin-panel.php");
-    } 
-
-    $query1 = "select * from patreg;";
-    $result1 = mysqli_query($con,$query1);
-    if($result1){
-      $_SESSION['pid'] = $row['pid'];
+        exit;
     }
 
   }
