@@ -349,6 +349,10 @@ function get_specs(){
                             arr[ind].setAttribute("style","display: none");
                           }
                         });
+                        // MR-12: a doctor of another specialization must not stay selected (hidden)
+                        document.getElementById('doctor').selectedIndex = 0;
+                        document.getElementById('docFees').value = '';
+                        refreshSlots();
                       };
 
                   </script>
@@ -364,9 +368,12 @@ function get_specs(){
 
 
                         <script>
+              // MR-12: read the fee from the selected option itself; the old
+              // querySelector(`[value=${name}]`) threw for names with spaces or dots
               document.getElementById('doctor').onchange = function updateFees(e) {
-                var selection = document.querySelector(`[value=${this.value}]`).getAttribute('data-value');
-                document.getElementById('docFees').value = selection;
+                var opt = this.options[this.selectedIndex];
+                document.getElementById('docFees').value = opt ? opt.getAttribute('data-value') : '';
+                refreshSlots();
               };
             </script>
 
@@ -424,7 +431,7 @@ function get_specs(){
                   </div><br><br>
 
                   <div class="col-md-4"><label>Appointment Date</label></div>
-                  <div class="col-md-8"><input type="date" class="form-control datepicker" name="appdate"></div><br><br>
+                  <div class="col-md-8"><input type="date" class="form-control datepicker" name="appdate" id="appdate" min="<?php echo date('Y-m-d'); ?>" onchange="refreshSlots()" required></div><br><br>
 
                   <div class="col-md-4"><label>Appointment Time</label></div>
                   <div class="col-md-8">
@@ -437,6 +444,36 @@ function get_specs(){
                       <option value="14:00:00">2:00 PM</option>
                       <option value="16:00:00">4:00 PM</option>
                     </select>
+                    <small id="slotHint" class="form-text text-muted"></small>
+                    <script>
+                      // MR-12: show which times are already taken for the chosen doctor and date
+                      function refreshSlots() {
+                        var doc = document.getElementById('doctor').value;
+                        var date = document.getElementById('appdate').value;
+                        var sel = document.getElementById('apptime');
+                        var hint = document.getElementById('slotHint');
+                        [...sel.options].forEach(function (o) {
+                          if (!o.value) return;
+                          o.disabled = false;
+                          o.textContent = o.textContent.replace(' (booked)', '');
+                        });
+                        hint.textContent = '';
+                        if (!doc || !date) return;
+                        fetch('slots.php?doctor=' + encodeURIComponent(doc) + '&date=' + encodeURIComponent(date))
+                          .then(function (r) { return r.json(); })
+                          .then(function (data) {
+                            var n = 0;
+                            [...sel.options].forEach(function (o) {
+                              if (o.value && data.booked.indexOf(o.value) !== -1) {
+                                o.disabled = true; o.textContent += ' (booked)'; n++;
+                                if (sel.value === o.value) sel.selectedIndex = 0;
+                              }
+                            });
+                            hint.textContent = n ? n + ' of 5 times are already booked for this doctor on this day.'
+                                                 : 'All times are free for this doctor on this day.';
+                          });
+                      }
+                    </script>
 
                   </div><br><br>
 
