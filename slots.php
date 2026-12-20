@@ -14,7 +14,8 @@ if ($doctor === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
     echo json_encode(['booked' => []]);
     exit;
 }
-$con = mysqli_connect("localhost", "root", "", "myhmsdb");
+require_once("include/db.php"); // MR-13
+$con = db();
 $stmt = $con->prepare("select apptime from appointmenttb
                         where doctor=? and appdate=? and userStatus='1' and doctorStatus='1'");
 $stmt->bind_param('ss', $doctor, $date);
