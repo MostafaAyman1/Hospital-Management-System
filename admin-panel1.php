@@ -534,7 +534,7 @@ if(isset($_POST['docsub1']))
                   <div class="col-md-8"><input type="email"  class="form-control" name="demail" required></div><br><br>
                   
                 </div>
-          <input type="submit" name="docsub1" value="Delete Doctor" class="btn btn-primary" onclick="confirm('do you really want to delete?')">
+          <input type="submit" name="docsub1" value="Delete Doctor" class="btn btn-primary" onclick="return confirm('do you really want to delete?')">
         </form>
       </div>
 
