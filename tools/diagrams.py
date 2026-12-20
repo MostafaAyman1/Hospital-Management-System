@@ -65,8 +65,8 @@ def architecture():
             "Every file opens its own mysqli_connect('localhost','root','','myhmsdb') and builds SQL by string concatenation",
             ORANGE, 9)
     else:
-        box(ax, 0.3, 3.65, 5.5, 0.8, "include/session.php  —  role guards (require_patient / doctor / admin)", GREEN, 9)
-        box(ax, 6.2, 3.65, 5.5, 0.8, "include/appointments.php — slot check · book · cancel · waiting list", GREEN, 9)
+        box(ax, 0.3, 3.65, 5.5, 0.8, "include/session.php — role guards (require_patient/doctor/admin)", GREEN, 8.5)
+        box(ax, 6.2, 3.65, 5.5, 0.8, "include/appointments.php — slot check · book · cancel · waiting list", GREEN, 8.5)
         box(ax, 0.3, 2.75, 5.5, 0.7, "include/db.php — single connection + prepared-statement helper", GREEN, 9)
         box(ax, 6.2, 2.75, 5.5, 0.7, "func*.php — thin login / registration handlers (password_hash)", GREEN, 9)
 
@@ -136,7 +136,7 @@ def booking_flow():
     else:
         box(ax, 9.2, 1.7, 2.6, 0.8, "offer: Join waiting list\nINSERT waitlisttb", GREEN, 9)
         box(ax, 2.9, 0.3, 8.9, 0.8, "cancel → userStatus/doctorStatus = 0 → promote first 'waiting' entry FIFO → "
-            "INSERT appointmenttb + status 'promoted'", GREEN, 8.5)
+            "INSERT appointmenttb + status 'promoted'", GREEN, 7.6)
     arrow(ax, 2.2, 2.7, 2.9, 2.7)
     arrow(ax, 5.4, 2.7, 6.1, 2.7)
     arrow(ax, 8.5, 2.9, 9.2, 3.2, "yes")

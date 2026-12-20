@@ -1,4 +1,35 @@
-# Hospital Management System
+# Hospital Management System — maintained edition (v1.0)
+
+> This repository is a **Software Maintenance course project**: the original system by
+> Kishan Lal (https://github.com/kishan0725/Hospital-Management-System, tag `v0-baseline`)
+> was maintained over six milestones by Mostafa Ayman (372) and Ziad Hytham (308).
+> See `docs/` for the milestone reports, `CHANGELOG.md` for the maintenance history,
+> `docs/User_Guide.md` for usage and `tests/regression_test.py` for the regression suite.
+
+## Setup (maintained version)
+
+1. Install XAMPP 8.2 (PHP 8.2, MariaDB 10.4). Portable XAMPP works without admin rights.
+2. Clone with long paths enabled (Windows):
+   `git -c core.longpaths=true clone <repo-url> C:\xampp\htdocs\hms`
+3. Create the database and apply the seed data plus the migrations **in order**:
+   ```
+   mysql -u root -e "CREATE DATABASE myhmsdb"
+   mysql -u root myhmsdb < myhmsdb.sql
+   mysql -u root myhmsdb < db/migrations/003_unique_patient_email.sql
+   mysql -u root myhmsdb < db/migrations/004_password_hash.sql
+   mysql -u root myhmsdb < db/migrations/005_waitlist.sql
+   ```
+4. Open `http://localhost/hms/`. Seed accounts: admin `admin/admin123`, doctor `ashok/ashok123`,
+   patient `ram@gmail.com/ram123` (plain-text seed passwords are hashed on first login).
+5. Optional: database settings via environment variables `HMS_DB_HOST`, `HMS_DB_USER`,
+   `HMS_DB_PASS`, `HMS_DB_NAME`, `HMS_TIMEZONE` (default `Africa/Cairo`).
+6. Regression suite: `python tests/regression_test.py --label my-run`
+   (resets the database; set `HMS_BASE` / `HMS_MYSQL` if your paths differ).
+
+---
+
+## Original README
+
 Hospital Management System using MySQL, Php and Bootstrap
 
 
