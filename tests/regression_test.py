@@ -27,7 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = os.environ.get("HMS_BASE", "http://localhost/hms").rstrip("/")
-MYSQL = os.environ.get("HMS_MYSQL", "C:/xampp/mysql/bin/mysql.exe")
+MYSQL = os.environ.get("HMS_MYSQL") or next((p for p in ("C:/xampp/mysql/bin/mysql.exe", "D:/xampp/mysql/bin/mysql.exe")
+                                             if os.path.exists(p)), "mysql")
 DB = os.environ.get("HMS_DB", "myhmsdb")
 
 TOMORROW = (dt.date.today() + dt.timedelta(days=1)).isoformat()
@@ -101,7 +102,7 @@ class Browser:
 
 def alert(html):
     m = re.findall(r"alert\('([^']*)'\)", html)
-    return m[-1] if m else ""
+    return m[0] if m else ""
 
 
 def appt(pid, doctor, date, time):
