@@ -1,7 +1,8 @@
 <?php
+require_once(__DIR__.'/include/db.php'); // MR-13: single shared connection
 require_once('include/session.php');
 require_doctor(); // MR-04
-$con=mysqli_connect("localhost","root","","myhmsdb");
+$con=db();
 if(isset($_POST['search_submit'])){
   $contact=$_POST['contact'];
   $docname = $_SESSION['dname'];

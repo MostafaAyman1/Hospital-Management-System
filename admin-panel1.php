@@ -1,7 +1,8 @@
 <?php
+require_once(__DIR__.'/include/db.php'); // MR-13: single shared connection
 require_once('include/session.php');
 require_admin(); // MR-04: the admin panel was reachable without logging in
-$con=mysqli_connect("localhost","root","","myhmsdb");
+$con=db();
 
 include('newfunc.php');
 
@@ -277,7 +278,7 @@ if(isset($_POST['docsub1']))
                 </thead>
                 <tbody>
                   <?php 
-                    $con=mysqli_connect("localhost","root","","myhmsdb");
+                    $con=db();
                     global $con;
                     $query = "select * from doctb";
                     $result = mysqli_query($con,$query);
@@ -326,7 +327,7 @@ if(isset($_POST['docsub1']))
                 </thead>
                 <tbody>
                   <?php 
-                    $con=mysqli_connect("localhost","root","","myhmsdb");
+                    $con=db();
                     global $con;
                     $query = "select * from patreg";
                     $result = mysqli_query($con,$query);
@@ -381,7 +382,7 @@ if(isset($_POST['docsub1']))
                 </thead>
                 <tbody>
                   <?php 
-                    $con=mysqli_connect("localhost","root","","myhmsdb");
+                    $con=db();
                     global $con;
                     $query = "select * from prestb";
                     $result = mysqli_query($con,$query);
@@ -453,7 +454,7 @@ if(isset($_POST['docsub1']))
                 <tbody>
                   <?php 
 
-                    $con=mysqli_connect("localhost","root","","myhmsdb");
+                    $con=db();
                     global $con;
 
                     $query = "select * from appointmenttb;";
@@ -563,7 +564,7 @@ if(isset($_POST['docsub1']))
                 <tbody>
                   <?php 
 
-                    $con=mysqli_connect("localhost","root","","myhmsdb");
+                    $con=db();
                     global $con;
 
                     $query = "select * from contact;";

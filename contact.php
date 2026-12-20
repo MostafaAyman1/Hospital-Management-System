@@ -1,5 +1,6 @@
-<?php 
-$con=mysqli_connect("localhost","root","","myhmsdb");
+<?php
+require_once(__DIR__.'/include/db.php'); // MR-13: single shared connection 
+$con=db();
 if(isset($_POST['btnSubmit']))
 {
 	$name = $_POST['txtName'];
