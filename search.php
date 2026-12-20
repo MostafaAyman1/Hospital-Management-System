@@ -20,7 +20,7 @@ if(isset($_POST['search_submit'])){
   <body style="background-color:#342ac1;color:white;text-align:center;padding-top:50px;">
   <div class="container" style="text-align:left;">
   <center><h3>Search Results</h3></center><br>
-  <table class="table table-hover">
+  <div class="table-responsive"><table class="table table-hover">
   <thead>
     <tr>
       <th>First Name</th>
@@ -49,7 +49,7 @@ if(isset($_POST['search_submit'])){
       <td>'.$apptime.'</td>
     </tr>';
   }
-echo '</tbody></table></div> 
+echo '</tbody></table></div></div> 
 <div><a href="doctor-panel.php" class="btn btn-light">Go Back</a></div>
 <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->

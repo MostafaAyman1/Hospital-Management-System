@@ -102,9 +102,9 @@ if(isset($_GET['cancel']))
   </style>
   <body style="padding-top:50px;">
    <div class="container-fluid" style="margin-top:50px;">
-    <h3 style = "margin-left: 40%; padding-bottom: 20px;font-family:'IBM Plex Sans', sans-serif;"> Welcome &nbsp<?php echo $_SESSION['dname'] ?>  </h3>
+    <h3 class="text-center" style = "padding-bottom: 20px;font-family:'IBM Plex Sans', sans-serif;"> Welcome &nbsp<?php echo $_SESSION['dname'] ?>  </h3>
     <div class="row">
-  <div class="col-md-4" style="max-width:18%;margin-top: 3%;">
+  <div class="col-12 col-md-3" style="margin-top: 3%;">
     <div class="list-group" id="list-tab" role="tablist">
       <a class="list-group-item list-group-item-action active" href="#list-dash" role="tab" aria-controls="home" data-toggle="list">Dashboard</a>
       <a class="list-group-item list-group-item-action" href="#list-app" id="list-app-list" role="tab" data-toggle="list" aria-controls="home">Appointments</a>
@@ -112,8 +112,8 @@ if(isset($_GET['cancel']))
       
     </div><br>
   </div>
-  <div class="col-md-8" style="margin-top: 3%;">
-    <div class="tab-content" id="nav-tabContent" style="width: 950px;">
+  <div class="col-12 col-md-9" style="margin-top: 3%;">
+    <div class="tab-content" id="nav-tabContent" >
       <div class="tab-pane fade show active" id="list-dash" role="tabpanel" aria-labelledby="list-dash-list">
         
               <div class="container-fluid container-fullw bg-white" >
@@ -160,7 +160,7 @@ if(isset($_GET['cancel']))
 
     <div class="tab-pane fade" id="list-app" role="tabpanel" aria-labelledby="list-home-list">
         
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                     <th scope="col">Patient ID</th>
@@ -247,14 +247,14 @@ if(isset($_GET['cancel']))
                       </tr></a>
                     <?php } ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
 
       
 
       <div class="tab-pane fade" id="list-pres" role="tabpanel" aria-labelledby="list-pres-list">
-        <table class="table table-hover">
+        <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                     
@@ -302,7 +302,7 @@ if(isset($_GET['cancel']))
                     <?php }
                     ?>
                 </tbody>
-              </table>
+              </table></div>
       </div>
 
 
@@ -310,7 +310,7 @@ if(isset($_GET['cancel']))
 
       <div class="tab-pane fade" id="list-app" role="tabpanel" aria-labelledby="list-pat-list">
         
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                     <th scope="col">First Name</th>
@@ -350,7 +350,7 @@ if(isset($_GET['cancel']))
                       </tr>
                     <?php } ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
 

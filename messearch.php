@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<title>User Messages</title>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
 </head>
@@ -22,7 +23,7 @@ if(isset($_POST['mes_search_submit']))
     echo "<div class='container-fluid' style='margin-top:50px;'>
     <div class='card'>
     <div class='card-body' style='background-color:#342ac1;color:#ffffff;'>
-  <table class='table table-hover'>
+  <div class='table-responsive'><table class='table table-hover'>
     <thead>
       <tr>
         <th scope='col'>User Name</th>
@@ -45,7 +46,7 @@ if(isset($_POST['mes_search_submit']))
             <td>$message</td>
           </tr>";
     
-    echo "</tbody></table><center><a href='admin-panel1.php' class='btn btn-light'>Back to your Dashboard</a></div></center></div></div></div>";
+    echo "</tbody></table></div><center><a href='admin-panel1.php' class='btn btn-light'>Back to your Dashboard</a></div></center></div></div></div>";
   }
   }
 	

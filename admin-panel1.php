@@ -133,9 +133,9 @@ if(isset($_POST['docsub1']))
   </style>
   <body style="padding-top:50px;">
    <div class="container-fluid" style="margin-top:50px;">
-    <h3 style = "margin-left: 40%; padding-bottom: 20px;font-family: 'IBM Plex Sans', sans-serif;"> WELCOME RECEPTIONIST </h3>
+    <h3 class="text-center" style = "padding-bottom: 20px;font-family: 'IBM Plex Sans', sans-serif;"> WELCOME RECEPTIONIST </h3>
     <div class="row">
-  <div class="col-md-4" style="max-width:25%;margin-top: 3%;">
+  <div class="col-12 col-md-3" style="margin-top: 3%;">
     <div class="list-group" id="list-tab" role="tablist">
       <a class="list-group-item list-group-item-action active" id="list-dash-list" data-toggle="list" href="#list-dash" role="tab" aria-controls="home">Dashboard</a>
       <a class="list-group-item list-group-item-action" href="#list-doc" id="list-doc-list"  role="tab"    aria-controls="home" data-toggle="list">Doctor List</a>
@@ -148,8 +148,8 @@ if(isset($_POST['docsub1']))
       
     </div><br>
   </div>
-  <div class="col-md-8" style="margin-top: 3%;">
-    <div class="tab-content" id="nav-tabContent" style="width: 950px;">
+  <div class="col-12 col-md-9" style="margin-top: 3%;">
+    <div class="tab-content" id="nav-tabContent" >
 
 
 
@@ -266,7 +266,7 @@ if(isset($_POST['docsub1']))
         <div class="col-md-2"><input type="submit" name="doctor_search_submit" class="btn btn-primary" value="Search"></div></div>
       </form>
     </div>
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                     <th scope="col">Doctor Name</th>
@@ -298,7 +298,7 @@ if(isset($_POST['docsub1']))
 
                   ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
     
@@ -313,7 +313,7 @@ if(isset($_POST['docsub1']))
       </form>
     </div>
         
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                   <th scope="col">Patient ID</th>
@@ -351,7 +351,7 @@ if(isset($_POST['docsub1']))
 
                   ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
 
@@ -364,7 +364,7 @@ if(isset($_POST['docsub1']))
         
     
         
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                   <th scope="col">Doctor</th>
@@ -414,7 +414,7 @@ if(isset($_POST['docsub1']))
 
                   ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
       </div>
@@ -433,7 +433,7 @@ if(isset($_POST['docsub1']))
       </form>
     </div>
         
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                   <th scope="col">Appointment ID</th>
@@ -490,7 +490,7 @@ if(isset($_POST['docsub1']))
                       </tr>
                     <?php } ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
 
@@ -551,7 +551,7 @@ if(isset($_POST['docsub1']))
       </form>
     </div>
         
-              <table class="table table-hover">
+              <div class="table-responsive"><table class="table table-hover">
                 <thead>
                   <tr>
                     <th scope="col">User Name</th>
@@ -583,7 +583,7 @@ if(isset($_POST['docsub1']))
                       </tr>
                     <?php } ?>
                 </tbody>
-              </table>
+              </table></div>
         <br>
       </div>
 
