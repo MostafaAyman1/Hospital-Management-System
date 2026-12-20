@@ -93,6 +93,12 @@ function generate_bill(){
 
 
 if(isset($_GET["generate_bill"])){
+  // MR-15: the bundled TCPDF 6.3.5 predates PHP 8 and prints "Deprecated" notices,
+  // which corrupt the PDF ("Some data has already been output"). Keep them out of the
+  // response for this request only (upgrading TCPDF to >= 6.6 is the long-term fix).
+  error_reporting(E_ALL & ~E_DEPRECATED);
+  ini_set('display_errors', '0');
+  ob_start();
   require_once("TCPDF/tcpdf.php");
   $obj_pdf = new TCPDF('P',PDF_UNIT,PDF_PAGE_FORMAT,true,'UTF-8',false);
   $obj_pdf -> SetCreator(PDF_CREATOR);
