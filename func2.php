@@ -9,6 +9,13 @@ if(isset($_POST['patsub1'])){
   $contact=$_POST['contact'];
 	$password=$_POST['password'];
   $cpassword=$_POST['cpassword'];
+  // MR-07: refuse an email that is already registered (login needs exactly one row)
+  $dup = mysqli_query($con, "select pid from patreg where email='".mysqli_real_escape_string($con, $email)."'");
+  if(mysqli_num_rows($dup) > 0){
+    echo("<script>alert('This email is already registered. Please log in or use another email.');
+          window.location.href = 'index.php';</script>");
+    exit;
+  }
   if($password==$cpassword){
   	$query="insert into patreg(fname,lname,gender,email,contact,password,cpassword) values ('$fname','$lname','$gender','$email','$contact','$password','$cpassword');";
     $result=mysqli_query($con,$query);
