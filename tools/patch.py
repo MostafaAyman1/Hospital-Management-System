@@ -21,7 +21,9 @@ def sub(path, old, new, count=1):
     s = _read(path)
     nl = "\r\n" if "\r\n" in s else "\n"
     lines = old.replace("\r\n", "\n").split("\n")
-    pattern = r"\r?\n".join(re.escape(l.rstrip(" \t")) + r"[ \t]*" for l in lines)
+    # trailing spaces are optional at the end of every line except the last one
+    parts = [re.escape(l.rstrip(" \t")) + r"[ \t]*" for l in lines[:-1]] + [re.escape(lines[-1])]
+    pattern = r"\r?\n".join(parts)
     matches = list(re.finditer(pattern, s))
     if len(matches) != count:
         raise AssertionError(f"{path}: expected {count} match(es), found {len(matches)} for {old[:70]!r}")
