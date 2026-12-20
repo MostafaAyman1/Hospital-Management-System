@@ -15,7 +15,7 @@ if(isset($_POST['doctor_search_submit']))
   $query = "select * from doctb where email= '$contact'";
   $result = mysqli_query($con,$query);
   $row=mysqli_fetch_array($result);
-  if($row['username']=="" & $row['password']=="" & $row['email']=="" & $row['docFees']==""){
+  if(!$row){ // MR-11: PHP 8 - no row means no match
     echo "<script> alert('No entries found!'); 
           window.location.href = 'admin-panel1.php#list-doc';</script>";
   }

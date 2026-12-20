@@ -14,7 +14,7 @@ if(isset($_POST['patient_search_submit']))
 	$query = "select * from patreg where contact= '$contact'";
   $result = mysqli_query($con,$query);
   $row=mysqli_fetch_array($result);
-  if($row['lname']=="" & $row['email']=="" & $row['contact']=="" & $row['password']==""){
+  if(!$row){ // MR-11: PHP 8 - no row means no match
     echo "<script> alert('No entries found! Please enter valid details'); 
           window.location.href = 'admin-panel1.php#list-doc';</script>";
   }
